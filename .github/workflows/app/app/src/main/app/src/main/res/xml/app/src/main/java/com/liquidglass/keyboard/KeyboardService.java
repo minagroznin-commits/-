@@ -160,44 +160,8 @@ public class KeyboardService extends InputMethodService {
         button.setOnClickListener(listener);
     }
 
-    private void addButton(
-        LinearLayout row,
-        Button button,
-        int height
-    ) {
-        LinearLayout.LayoutParams params =
-            new LinearLayout.LayoutParams(
-                0, dp(height), 1
-            );
-
-        params.setMargins(dp(2), dp(3), dp(2), dp(3));
-        row.addView(button, params);
-    }
-
-    private Button createButton(String text) {
-        Button button = new Button(this);
-        button.setText(text);
-        button.setTextColor(Color.WHITE);
-        button.setTextSize(17);
-        button.setAllCaps(false);
-        button.setPadding(0, 0, 0, 0);
-        button.setMinWidth(0);
-        button.setMinimumWidth(0);
-        button.setBackground(background(0xAA65758A, 13));
-        return button;
-    }
-
-    private void commit(String text) {
-        InputConnection ic = getCurrentInputConnection();
-        if (ic != null) {
-            ic.commitText(text, 1);
-        }
-    }
-
-    private GradientDrawable background(int color, int radius) {
-        GradientDrawable drawable = new GradientDrawable();
-        drawable.setColor(color);
-        drawable.setCornerRadius(dp(radius));
+app/src/main/java/com/liquidglass/keyboard/KeyboardService.java
+e.setCornerRadius(dp(radius));
         drawable.setStroke(dp(1), 0x66FFFFFF);
         return drawable;
     }
